@@ -11,12 +11,13 @@ CPU : Intel(R) core(TM) i7-7700K @ 4.20GHz
 Tool : Tensorflow(Main), keras by python3
 
 ## 2. Implement
-### 1) Data processing
+### 1) Data processing 
+:link: [data/process.py](https://github.com/KIST-Iceberg/Iceberg/blob/072277c096a992e7748df82b2ba713a28a306ac7/data/process.py#L1)
 #### Pre-processing (filter, etc)
 ##### Filter
-- High-pass Filtering 
-- Lee(Speckle) Filter
-- cor-diff filter (user custom)
+- High-pass Filtering [code](https://github.com/KIST-Iceberg/Iceberg/blob/072277c096a992e7748df82b2ba713a28a306ac7/data/process.py#L53)
+- Lee(Speckle) Filter [code](https://github.com/KIST-Iceberg/Iceberg/blob/072277c096a992e7748df82b2ba713a28a306ac7/data/process.py#L112)
+- cor-diff filter (user custom) [code](https://github.com/KIST-Iceberg/Iceberg/blob/072277c096a992e7748df82b2ba713a28a306ac7/data/process.py#L123)
 ##### Feature Scaling
 - ~Decibel to Linear~
 ##### Correction
