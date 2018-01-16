@@ -22,7 +22,7 @@ Tool : Tensorflow(Main), keras by python3
 - ~Decibel to Linear~
 ##### Correction
 - Gamma Correction [[code]](https://github.com/KIST-Iceberg/Iceberg/blob/072277c096a992e7748df82b2ba713a28a306ac7/data/process.py#L73)
-#### Argumentation
+#### Augmentation
 ##### Third Channel 
 - Combine([HH]*[HV]) [[code]](https://github.com/KIST-Iceberg/Iceberg/blob/072277c096a992e7748df82b2ba713a28a306ac7/data/process.py#L25)
 - (HH + HV) / 2 
