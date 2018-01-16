@@ -15,21 +15,21 @@ Tool : Tensorflow(Main), keras by python3
 :link: [data/process.py](https://github.com/KIST-Iceberg/Iceberg/blob/072277c096a992e7748df82b2ba713a28a306ac7/data/process.py#L1)
 #### Pre-processing (filter, etc)
 ##### Filter
-- High-pass Filtering [code](https://github.com/KIST-Iceberg/Iceberg/blob/072277c096a992e7748df82b2ba713a28a306ac7/data/process.py#L53)
-- Lee(Speckle) Filter [code](https://github.com/KIST-Iceberg/Iceberg/blob/072277c096a992e7748df82b2ba713a28a306ac7/data/process.py#L112)
-- cor-diff filter (user custom) [code](https://github.com/KIST-Iceberg/Iceberg/blob/072277c096a992e7748df82b2ba713a28a306ac7/data/process.py#L123)
+- High-pass Filtering [[code]](https://github.com/KIST-Iceberg/Iceberg/blob/072277c096a992e7748df82b2ba713a28a306ac7/data/process.py#L53)
+- Lee(Speckle) Filter [[code]](https://github.com/KIST-Iceberg/Iceberg/blob/072277c096a992e7748df82b2ba713a28a306ac7/data/process.py#L112)
+- cor-diff filter (user custom) [[code]](https://github.com/KIST-Iceberg/Iceberg/blob/072277c096a992e7748df82b2ba713a28a306ac7/data/process.py#L123)
 ##### Feature Scaling
 - ~Decibel to Linear~
 ##### Correction
-- Gamma Correction
+- Gamma Correction [[code]](https://github.com/KIST-Iceberg/Iceberg/blob/072277c096a992e7748df82b2ba713a28a306ac7/data/process.py#L73)
 #### Argumentation
-##### Third Channel
-- Combine([HH]*[HV]) 
+##### Third Channel 
+- Combine([HH]*[HV]) [[code]](https://github.com/KIST-Iceberg/Iceberg/blob/072277c096a992e7748df82b2ba713a28a306ac7/data/process.py#L25)
 - (HH + HV) / 2 
 - -HH + -HV 
 ##### Transform
-- ~Flip-Flop~
-- Rotation (30 degree)
+- Flip-Flop [[code]](https://github.com/KIST-Iceberg/Iceberg/blob/072277c096a992e7748df82b2ba713a28a306ac7/data/process.py#L214)
+- Rotation (30 degree) [[code]](https://github.com/KIST-Iceberg/Iceberg/blob/072277c096a992e7748df82b2ba713a28a306ac7/data/process.py#L157)
 
 ### 2) Learning Models
 #### Convolution Networks
