@@ -30,8 +30,18 @@ Tool : Tensorflow(Main), keras by python3
 - ~Flip-Flop~
 - Rotation (30 degree)
 
-### 2) Deep Learning(Neural Nets)
+### 2) Learning Models
+#### Convolution Networks
 - ~Super Resolution~
+- pre-trained model
+- Channel-wise Convolution
+#### Machine Learning
+- SVM
+- Logistic Regression
+- and so on
+#### Ensemble
+- Ensemble model
+
 ## 3. Important point
 > ***모델마다 다른 결과를 낼 수 있음으로 종합적인 결론을 내는것은 불가능***
 - Activation Function에서 ReLU보다 ELU, LeakyReLU 등이 더 좋은 결과 도출 예상
