@@ -1,7 +1,7 @@
 # SUMMARY
 
 ## 0. About Iceberg Challenge
-**[Kaggle]Statoil/C-CORE Iceberg Classifier Challenge**  
+**[Kaggle] Statoil/C-CORE Iceberg Classifier Challenge**  
 [Ship or iceberg, can you decide from space?](https://www.kaggle.com/c/statoil-iceberg-classifier-challenge)
 
 ## 1. Development environment
