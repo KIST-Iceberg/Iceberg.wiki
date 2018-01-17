@@ -1,9 +1,8 @@
 # Models
 ## CNN base
-### Super-Resolution with CNN [[code]](https://github.com/KIST-Iceberg/Iceberg
-/blob/072277c096a992e7748df82b2ba713a28a306ac7/models/CNN/model_sr.py#L1)
+### Super-Resolution with CNN [[code]](https://github.com/KIST-Iceberg/Iceberg/blob/072277c096a992e7748df82b2ba713a28a306ac7/models/CNN/model_sr.py#L1)
 
-> :warning: Code is different from this document
+> :warning: Code is different then this document
 
 | Layer | Filter | Ksize | Strides | Padding | Output Shape |
 |---|---|---|---|---|---|
