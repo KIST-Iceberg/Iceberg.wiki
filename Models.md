@@ -1,13 +1,20 @@
 # Models
 ## CNN base
 ### Super-Resolution with CNN
-### CNN
+[code](https://github.com/KIST-Iceberg/Iceberg/blob/072277c096a992e7748df82b2ba713a28a306ac7/models/CNN/model_sr.py#L1)
+
+### Simple CNN
+
 ### Pre-Trained CNN Models
  - VGG16
  - VGG19
  - InceptionV3
  - InceptionResNet
-### 
+
+### Channel-wise CNN
+[code](https://github.com/KIST-Iceberg/Iceberg/blob/072277c096a992e7748df82b2ba713a28a306ac7/models/CNN/model_sep_layer.py#L1)
+
+
 
 ## Machine Learning
 ## Ensemble
