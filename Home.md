@@ -34,11 +34,14 @@ Tool : Tensorflow(Main), keras by python3
 ### 2) Learning Models
 #### Convolution Networks
 - ~Super Resolution~
-- pre-trained model
+- Custom CNN [code1](https://github.com/KIST-Iceberg/Iceberg/tree/master/models/CNN) [code2](https://github.com/KIST-Iceberg/Iceberg/tree/master/models/CNN_quisutdeus7)
+- pre-trained model [code](https://github.com/KIST-Iceberg/Iceberg/tree/master/models/pretrained)
 - Channel-wise Convolution
 #### Machine Learning
-- SVM
-- Logistic Regression
+- SVM [code](https://github.com/KIST-Iceberg/Iceberg/blob/master/models/SVM/model_svm.py)
+- Logistic Regression [code](https://github.com/KIST-Iceberg/Iceberg/blob/master/models/LogisticRegression/model_LogisR.py)
+- FC Layer(DNN) [code](https://github.com/KIST-Iceberg/Iceberg/blob/master/models/FC/model_FC.py)
+- ~LGBM~
 - and so on
 #### Ensemble
 - Ensemble model
