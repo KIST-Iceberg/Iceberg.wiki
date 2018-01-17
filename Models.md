@@ -20,6 +20,7 @@
 | output | 2 | - | - | - | (-1, 2) |
 
 ### Simple CNN
+> TODO 
 
 ### Pre-Trained CNN Models [[code]](https://github.com/KIST-Iceberg/Iceberg/blob/072277c096a992e7748df82b2ba713a28a306ac7/models/pretrained/pretrained.py#L1)
  - VGG16
@@ -27,6 +28,7 @@
  - Xception
  - InceptionV3
  - InceptionResNet
+> TODO
 
 ### Channel-wise CNN [[code]](https://github.com/KIST-Iceberg/Iceberg/blob/072277c096a992e7748df82b2ba713a28a306ac7/models/CNN/model_sep_layer.py#L1)
 각 체널별 Convolution연산 후 추가 데이터와 합쳐서 최종 결과 도출
