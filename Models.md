@@ -1,6 +1,24 @@
 # Models
 ## CNN base
-### Super-Resolution with CNN [[code]](https://github.com/KIST-Iceberg/Iceberg/blob/072277c096a992e7748df82b2ba713a28a306ac7/models/CNN/model_sr.py#L1)
+### Super-Resolution with CNN [[code]](https://github.com/KIST-Iceberg/Iceberg
+/blob/072277c096a992e7748df82b2ba713a28a306ac7/models/CNN/model_sr.py#L1)
+
+> :warning: Code is different from this document
+
+| Layer | Filter | Ksize | Strides | Padding | Output Shape |
+|---|---|---|---|---|---|
+| input | - | - | - | - | (-1, 75, 75, 3) |
+| sr1 | 128 | 3 | 1 | VALID | (-1, 77, 77, 128) |
+| sr2 | 256 | 4 | 1 | VALID | (-1, 80, 80, 256) |
+| cv1 | 512 | 1 | 2 | SAME | (-1, 40, 40, 512) |
+| cv2 | 1024 | 5 | 2 | SAME | (-1, 20, 20, 1024) |
+| cv3 | 512 | 3 | 2 | SAME | (-1, 10, 10, 512) | 
+| cv4 | 256 | 3 | 2 | SAME | (-1, 5, 5, 256) |
+| cv5 | 128 | 3 | 2 | SAME | (-1, 3, 3, 128) |
+| reshape | - | - | - | - | (-1, 1152) |
+| dense1 | 512 | - | - | - | (-1, 512) |
+| dense2 | 64 | - | - | - | (-1, 64) |
+| output | 2 | - | - | - | (-1, 2) |
 
 ### Simple CNN
 
