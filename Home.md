@@ -34,13 +34,13 @@ Tool : Tensorflow(Main), keras by python3
 ### 2) Learning Models
 #### Convolution Networks
 - ~Super Resolution~
-- Custom CNN [code1](https://github.com/KIST-Iceberg/Iceberg/tree/master/models/CNN) [code2](https://github.com/KIST-Iceberg/Iceberg/tree/master/models/CNN_quisutdeus7)
-- pre-trained model [code](https://github.com/KIST-Iceberg/Iceberg/tree/master/models/pretrained)
+- Custom CNN [[code1]](https://github.com/KIST-Iceberg/Iceberg/tree/master/models/CNN) [[code2]](https://github.com/KIST-Iceberg/Iceberg/tree/master/models/CNN_quisutdeus7)
+- pre-trained model [[code]](https://github.com/KIST-Iceberg/Iceberg/tree/master/models/pretrained)
 - Channel-wise Convolution
 #### Machine Learning
-- SVM [code](https://github.com/KIST-Iceberg/Iceberg/blob/master/models/SVM/model_svm.py)
-- Logistic Regression [code](https://github.com/KIST-Iceberg/Iceberg/blob/master/models/LogisticRegression/model_LogisR.py)
-- FC Layer(DNN) [code](https://github.com/KIST-Iceberg/Iceberg/blob/master/models/FC/model_FC.py)
+- SVM [[code]](https://github.com/KIST-Iceberg/Iceberg/blob/master/models/SVM/model_svm.py)
+- Logistic Regression [[code]](https://github.com/KIST-Iceberg/Iceberg/blob/master/models/LogisticRegression/model_LogisR.py)
+- FC Layer(DNN) [[code]](https://github.com/KIST-Iceberg/Iceberg/blob/master/models/FC/model_FC.py)
 - ~LGBM~
 - and so on
 #### Ensemble
@@ -52,6 +52,16 @@ Tool : Tensorflow(Main), keras by python3
  :arrow_right: 예상과 달리 **ReLU가 여전히 좋은 결과**를 출력 #4 #5 
 - Learning rate를 학습하면서 변화([cyclical LR](https://github.com/bckenstler/CLR), [Exponential decay](https://www.tensorflow.org/versions/r0.12/api_docs/python/train/decaying_the_learning_rate))시키면 더 좋은 결과 도출 예상
  :arrow_right: **fixed num(0.001)가 더 좋은 결과**를 출력 #5 
-
+- pre-Super resolution 적용으로 input data argument 적용
+ :arrow_right: input data 용량 증가로 배제함
+- 기존 제공하는 데이터만으로는 log loss를 낮추기 힘듬 
+:arrow_right: 3번째 data를 기존 2가지 channel의 combine 결과로 두고 Augmentation #7
+:arrow_right: 
+- 배제하고 있던 is_iceberg angle data를 FC layer에서 concate
+:arrow_right: accuracy가 증가함. 
+- model의 깊이와 학습횟수에 따라 overffiting 발생
+- 실제 submit하는 test.json에 들어있는 image들 중 fake image가 존재
+:arrow_right: ~image crop을 통해서 real image들만 분류~
+:arrow_right: submit 평가에서 fake image에 관한 logloss는 제외라는 official [[Link]](https://www.kaggle.com/c/statoil-iceberg-classifier-challenge/data)
 ## 4. References
 - 
