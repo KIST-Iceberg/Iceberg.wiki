@@ -5,7 +5,7 @@
 > :warning: Code is different then this document
 
 | Layer | Filter | Ksize | Strides | Padding | Output Shape |
-|---|---|---|---|---|---|
+|---|---|:---:|:---:|:---:|---|
 | input | - | - | - | - | (-1, 75, 75, 3) |
 | sr1 | 128 | 3 | 1 | VALID | (-1, 77, 77, 128) |
 | sr2 | 256 | 4 | 1 | VALID | (-1, 80, 80, 256) |
