@@ -56,12 +56,15 @@ Tool : Tensorflow(Main), keras by python3
  :arrow_right: input data 용량 증가로 배제함
 - 기존 제공하는 데이터만으로는 log loss를 낮추기 힘듬 
 :arrow_right: 3번째 data를 기존 2가지 channel의 combine 결과로 두고 Augmentation #7
-:arrow_right: 
-- 배제하고 있던 is_iceberg angle data를 FC layer에서 concate
-:arrow_right: accuracy가 증가함. 
+- 배제하고 있던 is_iceberg angle data를 model의 마지막 FC layer에서 concate
+:arrow_right: accuracy가 증가함.
 - model의 깊이와 학습횟수에 따라 overffiting 발생
 - 실제 submit하는 test.json에 들어있는 image들 중 fake image가 존재
 :arrow_right: ~image crop을 통해서 real image들만 분류~
 :arrow_right: submit 평가에서 fake image에 관한 logloss는 제외라는 official [[Link]](https://www.kaggle.com/c/statoil-iceberg-classifier-challenge/data)
+- VGG16/19, capsule net 등 pretrained model의 ensemble 결과가 좋다.
+:arrow_right: _BUT_, LB에 올라가 있는 랭커들의 score를 고려했을 시 neural net만으로는 나올수 없는 수치를 보이는 것으로 추정됨
 ## 4. References
-- 
+- Keras CNN model [[Link]](https://www.kaggle.com/cbryant/keras-cnn-statoil-iceberg-lb-0-1995-now-0-1516)
+- Combining polarimetric channels [[Link]](https://earth.esa.int/c/document_library/get_file?folderId=409229&name=DLFE-5566.pdf)
+- Domain 관련 정보 [[Link]](https://www.kaggle.com/dimitrif/domain-knowledge?scriptVersionId=1673839)
