@@ -34,8 +34,9 @@
 | Reshape_and_add_data | - | (-1, 1029) |
 | Dense1 | - | (-1, 512) |
 | Output | - | (-1, 2) |
- 
 
+**모든 Convolution 연산의 Kernel_size는 3x3, padding은 'same'**  
+**모든 Pooling 연산의 padding은 'same'**  
 
 ![channel-wise](https://user-images.githubusercontent.com/6357456/35053146-a357f13e-fba9-11e7-9e7c-ec4f6ae85283.png)
 
