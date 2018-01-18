@@ -33,7 +33,7 @@ Tool : Tensorflow(Main), keras by python3
 
 ### 2) Learning Models [:link:](Models)
 #### Convolution Networks
-- ~Super Resolution~
+- Super Resolution [[code]](https://github.com/KIST-Iceberg/Iceberg/blob/072277c096a992e7748df82b2ba713a28a306ac7/models/CNN/model_sr.py#L1)
 - Custom CNN [[code1]](https://github.com/KIST-Iceberg/Iceberg/tree/master/models/CNN) [[code2]](https://github.com/KIST-Iceberg/Iceberg/tree/master/models/CNN_quisutdeus7)
 - pre-trained model [[code]](https://github.com/KIST-Iceberg/Iceberg/tree/master/models/pretrained)
 - Channel-wise Convolution
