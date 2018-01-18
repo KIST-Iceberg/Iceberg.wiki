@@ -54,13 +54,17 @@
  :arrow_right: 예상과 달리 **ReLU가 여전히 좋은 결과**를 출력 [#4](KIST-Iceberg/Iceberg#4) [#5](KIST-Iceberg/Iceberg#5) 
 - Learning rate를 학습하면서 변화([cyclical LR](https://github.com/bckenstler/CLR), [Exponential decay](https://www.tensorflow.org/versions/r0.12/api_docs/python/train/decaying_the_learning_rate))시키면 더 좋은 결과 도출 예상  
  :arrow_right: **fixed num(0.001)가 더 좋은 결과**를 출력 [#5](KIST-Iceberg/Iceberg#5)  
+ :arrow_right_hook: 그러나 epoch 1000회 이상 낮은 LR로 학습시킬 경우 exponential decay 는 효과를 보임
 - pre-Super resolution 적용으로 input data argument 적용  
  :arrow_right: input data 용량 증가로 배제함
 - 기존 제공하는 데이터만으로는 log loss를 낮추기 힘듬   
-:arrow_right: 3번째 data를 기존 2가지 channel의 combine 결과로 두고 Augmentation #7
+:arrow_right: 3번째 channel을 기존 2가지 channel의 combine 결과로 두고 Augmentation #7
+:arrow_right: Rotate 와 Filp은 큰 영향이 없음
 - 배제하고 있던 is_iceberg angle data를 model의 마지막 FC layer에서 concate  
 :arrow_right: accuracy가 증가함.
 - model의 깊이와 학습횟수에 따라 overffiting 발생
+:arrow_right: 간단한 모델일 수록 초반에는 overfitting이 덜 발생하나 작은 차이가 중요한 문제 이기 때문에 정확도는 높지 않음.
+:arrow_right: 모든 체널은 하나의 이미지처럼 분석하는것이 아닌 채널별 피쳐를 찾아내는 모델이 단일 모델로서는 제일 좋은 정확도를 보임.
 - 실제 submit하는 test.json에 들어있는 image들 중 fake image가 존재  
 :arrow_right: ~image crop을 통해서 real image들만 분류~  
 :arrow_right: submit 평가에서 fake image에 관한 logloss는 제외라는 official [[Link]](https://www.kaggle.com/c/statoil-iceberg-classifier-challenge/data)
