@@ -74,3 +74,4 @@
 [1] Keras CNN model [[Link]](https://www.kaggle.com/cbryant/keras-cnn-statoil-iceberg-lb-0-1995-now-0-1516)  
 [2] Combining polarimetric channels [[Link]](https://earth.esa.int/c/document_library/get_file?folderId=409229&name=DLFE-5566.pdf)  
 [3] Domain 관련 정보 [[Link]](https://www.kaggle.com/dimitrif/domain-knowledge?scriptVersionId=1673839)  
+[4] GoogleNet [[Link]](https://norman3.github.io/papers/docs/google_neural_machine_translation)  
