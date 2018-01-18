@@ -28,7 +28,9 @@
  - Xception
  - InceptionV3
  - InceptionResNet
-> TODO
+
+위 5개의 Pre-trained 된 모델에 inc_angle 데이터를 추가하여 학습시킴.
+최종적으론 아래 Ensemble 모델에 사용됨. 
 
 ### Channel-wise CNN [[code]](https://github.com/KIST-Iceberg/Iceberg/blob/072277c096a992e7748df82b2ba713a28a306ac7/models/CNN/model_sep_layer.py#L1)
 각 체널별 Convolution연산 후 추가 데이터와 합쳐서 최종 결과 도출
@@ -61,4 +63,5 @@
 
 
 ## Machine Learning
-## Ensemble
+## Ensemble [[code]](https://github.com/KIST-Iceberg/Iceberg/blob/072277c096a992e7748df82b2ba713a28a306ac7/inspection.py#L13-L24)
+위의 다양한 방법으로 얻어진 결과들 중 낮은 Loss를 기록한 모델들을 모아 Ensemble 시킴.
