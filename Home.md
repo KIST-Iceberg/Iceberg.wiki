@@ -5,10 +5,10 @@
 [Ship or iceberg, can you decide from space?](https://www.kaggle.com/c/statoil-iceberg-classifier-challenge)
 
 ## 1. Development environment
-OS : Linux 4.4.0-109-generic x86_64
-GPU : NVIDIA TITAN Xp
-CPU : Intel(R) core(TM) i7-7700K @ 4.20GHz
-Tool : Tensorflow(Main), keras by python3
+OS : Linux 4.4.0-109-generic x86_64  
+GPU : NVIDIA TITAN Xp  
+CPU : Intel(R) core(TM) i7-7700K @ 4.20GHz  
+Tool : Tensorflow(Main), keras by python3  
 
 ## 2. Implement
 ### 1) Data processing 
