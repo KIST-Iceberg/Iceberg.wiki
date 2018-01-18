@@ -50,23 +50,23 @@
 
 ## 3. Important point
 > ***모델마다 다른 결과를 낼 수 있음으로 종합적인 결론을 내는것은 불가능***
-- Activation Function에서 ReLU보다 ELU, LeakyReLU 등이 더 좋은 결과 도출 예상
+- Activation Function에서 ReLU보다 ELU, LeakyReLU 등이 더 좋은 결과 도출 예상  
  :arrow_right: 예상과 달리 **ReLU가 여전히 좋은 결과**를 출력 [#4](KIST-Iceberg/Iceberg#4) [#5](KIST-Iceberg/Iceberg#5) 
-- Learning rate를 학습하면서 변화([cyclical LR](https://github.com/bckenstler/CLR), [Exponential decay](https://www.tensorflow.org/versions/r0.12/api_docs/python/train/decaying_the_learning_rate))시키면 더 좋은 결과 도출 예상
- :arrow_right: **fixed num(0.001)가 더 좋은 결과**를 출력 #5 
-- pre-Super resolution 적용으로 input data argument 적용
+- Learning rate를 학습하면서 변화([cyclical LR](https://github.com/bckenstler/CLR), [Exponential decay](https://www.tensorflow.org/versions/r0.12/api_docs/python/train/decaying_the_learning_rate))시키면 더 좋은 결과 도출 예상  
+ :arrow_right: **fixed num(0.001)가 더 좋은 결과**를 출력 [#5](KIST-Iceberg/Iceberg#5)  
+- pre-Super resolution 적용으로 input data argument 적용  
  :arrow_right: input data 용량 증가로 배제함
-- 기존 제공하는 데이터만으로는 log loss를 낮추기 힘듬 
+- 기존 제공하는 데이터만으로는 log loss를 낮추기 힘듬   
 :arrow_right: 3번째 data를 기존 2가지 channel의 combine 결과로 두고 Augmentation #7
-- 배제하고 있던 is_iceberg angle data를 model의 마지막 FC layer에서 concate
+- 배제하고 있던 is_iceberg angle data를 model의 마지막 FC layer에서 concate  
 :arrow_right: accuracy가 증가함.
 - model의 깊이와 학습횟수에 따라 overffiting 발생
-- 실제 submit하는 test.json에 들어있는 image들 중 fake image가 존재
-:arrow_right: ~image crop을 통해서 real image들만 분류~
+- 실제 submit하는 test.json에 들어있는 image들 중 fake image가 존재  
+:arrow_right: ~image crop을 통해서 real image들만 분류~  
 :arrow_right: submit 평가에서 fake image에 관한 logloss는 제외라는 official [[Link]](https://www.kaggle.com/c/statoil-iceberg-classifier-challenge/data)
-- VGG16/19, capsule net 등 pretrained model의 ensemble 결과가 좋다.
+- VGG16/19, capsule net 등 pretrained model의 ensemble 결과가 좋다.  
 :arrow_right: _BUT_, LB에 올라가 있는 랭커들의 score를 고려했을 시 neural net만으로는 나올수 없는 수치를 보이는 것으로 추정됨
 ## 4. References
-- Keras CNN model [[Link]](https://www.kaggle.com/cbryant/keras-cnn-statoil-iceberg-lb-0-1995-now-0-1516)
-- Combining polarimetric channels [[Link]](https://earth.esa.int/c/document_library/get_file?folderId=409229&name=DLFE-5566.pdf)
-- Domain 관련 정보 [[Link]](https://www.kaggle.com/dimitrif/domain-knowledge?scriptVersionId=1673839)
+[1] Keras CNN model [[Link]](https://www.kaggle.com/cbryant/keras-cnn-statoil-iceberg-lb-0-1995-now-0-1516)
+[2] Combining polarimetric channels [[Link]](https://earth.esa.int/c/document_library/get_file?folderId=409229&name=DLFE-5566.pdf)
+[3] Domain 관련 정보 [[Link]](https://www.kaggle.com/dimitrif/domain-knowledge?scriptVersionId=1673839)
