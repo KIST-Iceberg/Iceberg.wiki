@@ -9,7 +9,7 @@
 | |
 |:---:|
 |![그림1](https://user-images.githubusercontent.com/22551761/33949581-4d435cc4-e02a-11e7-9601-19f94de1b338.png)|
-|[그림1] 원본 이미지의 Band_1, Band_2와 그 둘을 **|Band_1| * |Band_2|**로 합성 한 combined 채널|
+|[그림1] 원본 이미지의 Band_1, Band_2와 그 둘을 `\|Band_1\| * \|Band_2\|`로 합성 한 combined 채널|
 
 
 
