@@ -2,9 +2,10 @@
 
 ## 해결하고자 하는 문제
 - 캐나다 동해안이나 북극해와 같은 표류하는 빙산가 많은 지역을 항해하는 선박에게 빙하는 사고 위험 요소로 뽑힘.  
-- 국제 에너지 회사인 *Statoil*과 캐나다 R&D연구소인 *C-CORE*는 ***위성 데이터**와 Computer Vision으로 빙산 감시 시스템을 구축한 상태.  
+- 국제 에너지 회사 *Statoil*과 캐나다 R&D연구소 *C-CORE*는 ***위성 데이터**와 Computer Vision으로   
+빙산 감시 시스템을 구축한 상태.  
 - 최근 각광받는 **Deep learning(ex. CNN)을 적용해 감시된 대상이 선박인지 빙산인지 식별하는 시스템 구축**을 희망함.
- 
+
     |기존 시스템 기술|제안 시스템 기술|
     |:---------:|:---------:|
     |Computer Vision|*Deep Learning(CNN)*|
@@ -13,7 +14,8 @@
 
 ## 해결한 방법
 
- 1. 문제를 처음 접했을 시 `[그림1]`과 같은 사진을 분류 하여야 했는데, 보이는 바와 같이 **노이즈가 많고 해상도가 작다고 판단**되어 **필터를 사용한 노이즈 캔슬링**, **Super-Resolution 모델을 이용한 해상도 증가**를 시도해 봄.
+ 1. 문제를 처음 접했을 시 `[그림1]`과 같은 사진을 분류 하여야 했는데, 보이는 바와 같이 **노이즈가 많고 해상도가 작다고  
+판단**되어 **필터를 사용한 노이즈 캔슬링**, **Super-Resolution 모델을 이용한 해상도 증가**를 시도해 봄.
 
 |![그림1](https://user-images.githubusercontent.com/22551761/33949581-4d435cc4-e02a-11e7-9601-19f94de1b338.png)<br>**[그림1]**|
 |:---:|
@@ -46,15 +48,19 @@
 
 5. Overfitting을 해결하기 위해 **L2 Regularization, Batch Normalization을 적용.**
 
-> Overfitting이 어느정도 해결 되었으나, 정확도는 여전히 높지 않음. L2는 Dropout을 사용하면, 사용하지 않아도 될 것으로 보임.
+> Overfitting이 어느정도 해결되었으나, 정확도는 여전히 높지 않음. L2는 Dropout을 사용하면 생략 가능.
 
 6. **Data Augumentation**<br>Train 1604개 Test 약 8000개로 트레이닝 셋이 적음. Flip 및 Rotate로 Train Data를 늘림.
 
-> Overfitting은 줄어들었으나, 학습시간이 오래걸리고 정확도가 낮음. Horizontal Flip만 사용해도 비슷한 결과를 얻음. 
+> Overfitting은 줄어들었으나, 학습시간이 오래걸리고 정확도가 낮음. Horizontal Flip만 사용해도 비슷한 결과를 얻음.
 
 7. **Inc_Angle 데이터 활용**<br> 일부 데이터가 `na`로 없었기 때문에 사용하지 않고 있었는데 사용하면 정확도 향상된다는 discuss가 있어서 적용해봄.
 
 > 어느정도 정확도 향상이 있음. Inc_Angle 뿐만 아니라, Band의 Max, Mean 값 또한 정확도 향상에 도움이 되는 것을 확인함.
+
+
+
+
 
 8. **filter 변경** <br> Iceberg 논문 검색 중 Spekel(Lee) Filter를 사용하여 정확도가 올라간다는 실험결과를 보게되어 적용해봄.
 
@@ -68,15 +74,12 @@
 
 > InceptionResNetV2 는 Learder Board Score: 0.3527 을 기록하였으나, 나머지를 Ensemble하면 0.8~로 증가하여 제외함.
 
-11. **Channel-wise Convolution Model** <br>이전까지는 3채널을 합쳐서 학습하였으나, 각각 학습하여 합치는 방식의 모델을 구현함.
- 
-| ![그림4](https://user-images.githubusercontent.com/6357456/35053146-a357f13e-fba9-11e7-9e7c-ec4f6ae85283.png)<br>**[그림4]**|
-|:---:|
-|Channel-wise Convolution Model|
+11. **Channel-wise Convolution Model** <br>이전까지는 3채널을 합쳐서 학습하였으나, 각각 학습하여 합치는 방식의 모델을 구현함.(*그림4는 다음장 참조*)
+
 
 **Model Detail**
 
-| Layer | Strides | Output Shape | 
+| Layer | Strides | Output Shape |
 |---|---|---|
 | Input | - | (-1, 75, 75, 3) |
 |Reshape| - | (-1, 75, 75, 1) * 3 |
@@ -102,6 +105,12 @@
 
 > Leader Board Score: 0.2379의 현제 단일 모델 최고성능을 보임. 그러나 순위권은 0.1초반대 이기 때문에 정확도 향상이 더욱 필요해보임.
 > 현재 순위권은 모델의 예측결과 뿐 아니라 이미지를 보고 손으로 라벨링을 하여 Loss를 낮추는것으로 보임.
+
+
+#### * 참고 : Channel-wise Convolution Model
+| ![그림4](https://user-images.githubusercontent.com/6357456/35053146-a357f13e-fba9-11e7-9e7c-ec4f6ae85283.png)<br>**[그림4]**|
+|:---:|
+|Channel-wise Convolution Model|
 
 ## 결론
 ### 실험결과
