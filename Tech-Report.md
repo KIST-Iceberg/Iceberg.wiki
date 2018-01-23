@@ -50,11 +50,11 @@
 
 6. **Data Augumentation**<br>Train 1604개 Test 약 8000개로 트레이닝 셋이 적음. Flip 및 Rotate로 Train Data를 늘림.
 
-> Overfitting은 줄어들었으나, 학습시간이 오래걸리고 정확도가 낮음. Horizontal Flip만 사용해도 비슷한 화과를 얻음. 
+> Overfitting은 줄어들었으나, 학습시간이 오래걸리고 정확도가 낮음. Horizontal Flip만 사용해도 비슷한 결과를 얻음. 
 
-7. **Inc_Angle 데이터 활용**<br> 일부 데이터가 `na`로 없었기 때문에 사용하지 않고 있었는데 사용하면 정확도 향상에 도움이 된다는 discuss가 있어서 적용해봄.
+7. **Inc_Angle 데이터 활용**<br> 일부 데이터가 `na`로 없었기 때문에 사용하지 않고 있었는데 사용하면 정확도 향상된다는 discuss가 있어서 적용해봄.
 
-> 어느정도 정확도 향상이 있음. Inc_Angle 뿐만 아니라, Band의 Max, Mean 값 또한 정확도 향상에 도움이 되는것을 확인함.
+> 어느정도 정확도 향상이 있음. Inc_Angle 뿐만 아니라, Band의 Max, Mean 값 또한 정확도 향상에 도움이 되는 것을 확인함.
 
 8. **filter 변경** <br> Iceberg 논문 검색 중 Spekel(Lee) Filter를 사용하여 정확도가 올라간다는 실험결과를 보게되어 적용해봄.
 
@@ -107,13 +107,14 @@
 ### 실험결과
 - model의 깊이와 학습횟수가 클수록 좋은 결과가 나오는 건 아님.
 - 기존 CNN 모델처럼 하나의 image분석이 아닌 각 image를 개별 분석하는게 제일 좋은 정확도를 보임.
-- pretrained model들의 Ensemble 결과가 좋음.
+- High-pass filter와 Gamma Correction보단 Speckle(Lee) filter라는 SAR Image의 noise filter가 더 좋은 성능을 보임.
 
 ### 배울점
 1. CNN Customize보단 **데이터 전처리/가공이 중요** ➡️ 데이터 전처리 과정을 얼마나 거치냐에 따라 결과가 많이 달라짐.
 2. Kernels, Discussion에 올라오는 Hot issue는 꼭 확인 ➡️ 여러 각도에서 문제 접근을 할 수 있음.
 3. Deep Learning 기술보다 기존에 존재한 Computer Vision 기술이 더 좋은 결과를 낼 수 있음.
 4. 예상 외의 오류 고려 (ex. tensorflow 오류로 인해 CNN 학습이 Stop)
+5. train 단계의 결과가 test단계에서도 비슷하게 나오지 않을 수 있음.
 
 ### 향후 발전 방향
 - 진행 중인 project(biomaterial관련)에 제작한 Deep Learning model(ex. SVM, Logistic Regression)들을 비교군으로 적용 가능.
