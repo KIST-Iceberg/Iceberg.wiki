@@ -2,8 +2,8 @@
 
 ## 해결하고자 하는 문제
 - 캐나다 동해안이나 북극해와 같은 표류하는 빙산가 많은 지역을 항해하는 선박에게 빙하는 사고 위험 요소로 뽑힘.  
- 국제 에너지 회사인 *Statoil*과 캐나다 R&D연구소인 *C-CORE*는 ***위성 데이터**와 Computer Vision으로 빙산 감시 시스템을 구축한 상태.  
- 최근 각광받는 **Deep learning(ex. CNN)을 적용해 감시된 대상이 선박인지 빙산인지 식별하는 시스템 구축**을 희망함.
+- 국제 에너지 회사인 *Statoil*과 캐나다 R&D연구소인 *C-CORE*는 ***위성 데이터**와 Computer Vision으로 빙산 감시 시스템을 구축한 상태.  
+- 최근 각광받는 **Deep learning(ex. CNN)을 적용해 감시된 대상이 선박인지 빙산인지 식별하는 시스템 구축**을 희망함.
  
     |기존 시스템 기술|제안 시스템 기술|
     |:---------:|:---------:|
@@ -66,7 +66,7 @@
 
 10. Keras에서 제공하는 **Pre-Trained Model을 Ensemble**하기로함.<br> InceptionV3, InceptionResNet, Xception, VGG19, VGG16 사용.
 
-> InceptionResNetV2 는 Learder Board Score: 0.3527 을 기록하였으나, 나머지를 Ensemble하면 0.8~로 증가하여 포기함.
+> InceptionResNetV2 는 Learder Board Score: 0.3527 을 기록하였으나, 나머지를 Ensemble하면 0.8~로 증가하여 제외함.
 
 11. **Channel-wise Convolution Model** <br>이전까지는 3채널을 합쳐서 학습하였으나, 각각 학습하여 합치는 방식의 모델을 구현함.
  
