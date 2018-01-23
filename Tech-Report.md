@@ -1,6 +1,15 @@
 # Tech Report
 
 ## 해결하고자 하는 문제
+- 캐나다 동해안이나 북극해와 같은 표류하는 빙산가 많은 지역을 항해하는 선박에게 빙하는 사고 위험 요소로 뽑힘.  
+ 국제 에너지 회사인 *Statoil*과 캐나다 R&D연구소인 *C-CORE*는 ***위성 데이터**와 Computer Vision으로 빙산 감시 시스템을 구축한 상태.  
+ 최근 각광받는 **Deep learning(ex. CNN)을 적용해 감시된 대상이 선박인지 빙산인지 식별하는 시스템 구축**을 희망함.
+ 
+    |기존 시스템 기술|제안 시스템 기술|
+    |:---------:|:---------:|
+    |Computer Vision|*Deep Learning(CNN)*|
+
+##### *위성 데이터에는 **HH**(가로 전송/수신), **HV**(가로 전송, 세로 수신)의 두 채널 데이터와 해당 **이미지 입사각**이 있음.
 
 ## 해결한 방법
 
@@ -94,4 +103,19 @@
 > Leader Board Score: 0.2379의 현제 단일 모델 최고성능을 보임. 그러나 순위권은 0.1초반대 이기 때문에 정확도 향상이 더욱 필요해보임.
 > 현재 순위권은 모델의 예측결과 뿐 아니라 이미지를 보고 손으로 라벨링을 하여 Loss를 낮추는것으로 보임.
 
-## 실험결과, 배울점, 향후발전방향
+## 결론
+### 실험결과
+- model의 깊이와 학습횟수가 클수록 좋은 결과가 나오는 건 아님.
+- 기존 CNN 모델처럼 하나의 image분석이 아닌 각 image를 개별 분석하는게 제일 좋은 정확도를 보임.
+- pretrained model들의 Ensemble 결과가 좋음.
+
+### 배울점
+1. CNN Customize보단 **데이터 전처리/가공이 중요** ➡️ 데이터 전처리 과정을 얼마나 거치냐에 따라 결과가 많이 달라짐.
+2. Kernels, Discussion에 올라오는 Hot issue는 꼭 확인 ➡️ 여러 각도에서 문제 접근을 할 수 있음.
+3. Deep Learning 기술보다 기존에 존재한 Computer Vision 기술이 더 좋은 결과를 낼 수 있음.
+4. 예상 외의 오류 고려 (ex. tensorflow 오류로 인해 CNN 학습이 Stop)
+
+### 향후 발전 방향
+- 진행 중인 project(biomaterial관련)에 제작한 Deep Learning model(ex. SVM, Logistic Regression)들을 비교군으로 적용 가능.
+- biomaterial관련 Kaggle competition에서 우수 성적을 기대.
+- ABB나 타 회사의 moter status data에 맞는 데이터 전처리 및 Deep Learning 기술 적용 기대.
